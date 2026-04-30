@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Strike Polska - Legenda Virtus.pro</title>
+    
+    <style>
+        :root {
+            --bg-dark: #0f1011;
+            --bg-panel: #1a1b1d;
+            --bg-card: #25262a;
+            --text-light: #ececec;
+            --text-muted: #9ca3af;
+            --accent-orange: #ff5900;
+            --vp-orange: #ff7300;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--bg-panel);
+            border-bottom: 2px solid var(--accent-orange);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem 0 1rem;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        header h1 span {
+            color: var(--vp-orange);
+        }
+
+        nav {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+            margin-top: 1.5rem;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-orange);
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            box-sizing: border-box;
+        }
+
+        .history-section {
+            background-color: var(--bg-panel);
+            padding: 3rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .history-section h2 {
+            margin-top: 0;
+            color: var(--vp-orange);
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .history-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .vp-image {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 8px;
+            margin: 2rem auto;
+            display: block;
+            border: 3px solid #333;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: border-color 0.3s;
+        }
+        
+        .vp-image:hover {
+            border-color: var(--vp-orange);
+        }
+
+        .legend-section h2 {
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .roster-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        article.player-card {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            padding: 2rem 1rem;
+            width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-bottom: 3px solid transparent;
+        }
+
+        article.player-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(255, 115, 0, 0.15);
+            border-bottom: 3px solid var(--vp-orange);
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background-color: #333;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--vp-orange);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .player-card h3 {
+            margin: 0 0 5px 0;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .player-card p {
+            margin: 0;
+            color: var(--vp-orange);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--bg-panel);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COUNTER STRIKE <span>POLSKA</span></h1>
+        <nav>
+            <ul>
+                <li><a href="#">Strona Główna</a></li>
+                <li><a href="#">Historia</a></li>
+                <li><a href="#">Legendarny Skład</a></li>
+                <li><a href="#">Osiągnięcia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="history-section">
+            <h2>Polska Dominacja: Era Virtus.pro</h2>
+            
+            <img class="vp-image" src="https://static.cybersport.pl/img/1120/584/resize/wp-content/uploads/2019/12/virtus.pro_2015.jpg" alt="Legenda Virtus.pro 2015">
+
+            <div class="history-content">
+                <p>Na początku 2014 roku rosyjska organizacja Virtus.pro postanowiła zaryzykować i zakontraktować polski skład w grze Counter-Strike: Global Offensive. W jej szeregi weszli gracze znani jako "Złota Piątka" (TaZ i NEO) oraz młode talenty i wschodzące gwiazdy polskiej sceny: pashaBiceps, Snax oraz byali. Ta decyzja okazała się jednym z najważniejszych momentów w całej historii polskiego e-sportu.</p>
+
+                <p>Niedługo po sformowaniu zespołu, Polacy stanęli przed ogromnym wyzwaniem – turniejem rangi Major, EMS One Katowice 2014, który odbywał się w katowickim Spodku. Przed własną, niesamowicie głośną i wspierającą publicznością, Virtus.pro dokonało niemożliwego. Gładko przeszli przez fazę grupową, a w wielkim finale pokonali szwedzkie Ninjas in Pyjamas (NiP) 2:0. Moment podniesienia pucharu przez TaZa przy ogłuszającym dopingu tysięcy Polaków na zawsze zapisał się w annałach światowego Counter-Strike'a.</p>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2024 Counter Strike Polska. Wszelkie prawa zastrzeżone.  | Projekt i wykonanie: Cyprian Pyka | Zdjęcia: Cybersport.pl
+    </footer>
+</body>
+</html>
